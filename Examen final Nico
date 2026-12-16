@@ -1,0 +1,146 @@
+# ======================================================================
+#  UNIVERSIDAD SAN LORENZO (UNISAL) - Sede Ciudad del Este
+#  Carrera: Ing. en Informática  |  Curso: Primero  |  Turno: Noche
+#  Disciplina: Diseño de Algoritmos y Programación
+#  Examen Final / Práctico  -  Fecha: 16/12/2026
+# ======================================================================
+
+
+def seccion1_estado_academico():
+  print("\n=== SECCIÓN 1: Estado académico ===")
+  nota = float(input("Ingrese la nota final de la materia (0 a 10): "))
+  # CORREGIDO (Bug 1): Sintaxis - faltaban los dos puntos ':' al final del encabezado if
+  if nota >= 4:
+    print("Resultado: APROBADO")
+  else:
+    print("Resultado: REPROBADO")
+
+
+def seccion2_promedio_ponderado():
+  print("\n=== SECCIÓN 2: Promedio ponderado ===")
+  print("Ponderación oficial: nota 1 = 10%, nota 2 = 30%, nota 3 = 60%")
+  nota1 = float(input("Nota 1 (parciales): "))
+  nota2 = float(input("Nota 2 (trabajos prácticos): "))
+  nota3 = float(input("Nota 3 (examen final): "))
+  # CORREGIDO (Bug 2): Lógico - faltaba multiplicar nota1 por su ponderación del 10% (0.10)
+  promedio = nota1 * 0.10 + nota2 * 0.30 + nota3 * 0.60
+  print("Promedio ponderado final:", promedio)
+
+
+def seccion3_total_venta():
+  print("\n=== SECCIÓN 3: Total de una venta ===")
+  # CORREGIDO (Bug 3): Ejecución - precio quedaba como str y al multiplicarlo por float lanzaba TypeError
+  precio = float(input("Precio unitario del producto en Gs.: "))
+  cantidad = float(input("Cantidad de unidades compradas: "))
+  total = precio * cantidad
+  print("Total a pagar: Gs.", total)
+
+
+def seccion4_lista_asistencia():
+  print("\n=== SECCIÓN 4: Registro de asistencia ===")
+  contador = 1
+  while contador <= 5:
+    nombre = input(f"Nombre del estudiante {contador} de 5: ")
+    print("Registrado:", nombre)
+    # CORREGIDO (Bug 4): Lógico - no se incrementaba contador, provocando un bucle infinito
+    contador += 1
+
+
+def seccion5_venta_media():
+  print("\n=== SECCIÓN 5: Venta media por artículo ===")
+  cantidad = float(input("Cantidad de artículos vendidos hoy: "))
+  total = float(input("Total facturado en Gs.: "))
+  # CORREGIDO (Bug 5): Ejecución - dividir entre cantidad igual a 0 provoca ZeroDivisionError
+  if cantidad > 0:
+    venta_media = total / cantidad
+    print("Venta media por artículo: Gs.", venta_media)
+  else:
+    print(
+        "No se puede calcular la venta media: la cantidad de artículos debe ser"
+        " mayor que 0."
+    )
+
+
+def seccion6_balota_ganadora():
+  print("\n=== SECCIÓN 6: Balota ganadora de la rifa ===")
+  numero_ganador = 7
+  # CORREGIDO (Bug 6): Lógico - input() devuelve str y compararlo con int (7) siempre daba False
+  apuesta = int(input("Número de balota cantada por usted (1 a 90): "))
+  if apuesta == numero_ganador:
+    print("¡Correcto! Esa balota es la ganadora.")
+  else:
+    print("Incorrecto: la balota ganadora fue la", numero_ganador)
+
+
+def clasificar_cliente(puntos):
+  if puntos >= 100:
+    color = "Oro"
+    descuento = 20
+  elif puntos >= 50:
+    color = "Plata"
+    descuento = 10
+  # CORREGIDO (Bug 7): Ejecución - si puntos < 50, color y descuento no existían y lanzaba UnboundLocalError
+  else:
+    color = "Estándar"
+    descuento = 0
+  return color, descuento
+
+
+def ejecutar_seccion7():
+  print("\n=== SECCIÓN 7: Clasificación de clientes de la tienda ===")
+  puntos = int(input("Puntos acumulados por el cliente: "))
+  color, descuento = clasificar_cliente(puntos)
+  print("Categoría:", color, "- Descuento:", descuento, "%")
+
+
+def seccion8_mayor_numero():
+  print("\n=== SECCIÓN 8: Mayor número de la lista ===")
+  numeros = [-8, -3, -15, -1, -6]
+  # CORREGIDO (Bug 8): Lógico - inicializar mayor en 0 fallaba con listas de números negativos
+  mayor = numeros[0]
+  for n in numeros:
+    if n > mayor:
+      mayor = n
+  print("El mayor número de la lista es:", mayor)
+
+
+def seccion9_stock_total():
+  print("\n=== SECCIÓN 9: Stock total del depósito ===")
+  numeros = [12, 5, 9, 20, 7]
+  suma = 0
+  # CORREGIDO (Bug 9): Ejecución - range(1, len(numeros) + 1) omitía el índice 0 y provocaba IndexError en el último paso
+  for i in range(len(numeros)):
+    suma = suma + numeros[i]
+  print("Stock total de los 5 productos:", suma)
+
+
+def calcular_area_triangulo(base, altura):
+  area = base * altura / 2
+  # CORREGIDO (Bug 10): Lógico - faltaba 'return area' y la función devolvía None implícitamente
+  return area
+
+
+def ejecutar_seccion10():
+  print("\n=== SECCIÓN 10: Área de un triángulo ===")
+  base = float(input("Base del triángulo en cm: "))
+  altura = float(input("Altura del triángulo en cm: "))
+  area = calcular_area_triangulo(base, altura)
+  print("El área calculada es:", area, "cm2")
+
+
+def main():
+  seccion1_estado_academico()
+  seccion2_promedio_ponderado()
+  seccion3_total_venta()
+  seccion4_lista_asistencia()
+  seccion5_venta_media()
+  seccion6_balota_ganadora()
+  ejecutar_seccion7()
+  seccion8_mayor_numero()
+  seccion9_stock_total()
+  ejecutar_seccion10()
+  print("\n=== FIN DEL PROGRAMA: las 10 secciones se ejecutaron ===")
+
+
+if __name__ == "__main__":
+  main()
